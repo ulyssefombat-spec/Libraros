@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Libraros</title>
+	<link rel="icon" type="image/svg+xml" href="./libraros-icon.svg">
+	<style>
+		@font-face {
+			font-family: "Xirod";
+			src: url("./Xirod.otf") format("opentype");
+            
+		}
+		@font-face {
+			font-family: "Arcane";
+			src: url("./Arcane.otf") format("opentype");
+            
+		}
+
+
+		body {
+			font-family: "Xirod", sans-serif;
+			text-align: center;
+			font-size: 32px;
+			margin: 0;
+			color: #172554;
+			background: #f8fbff;
+		}
+
+		.home-link {
+			position: absolute;
+			top: 16px;
+			left: 16px;
+			width: 48px;
+			height: 48px;
+		}
+
+		.home-link img {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+
+		.tabs {
+			display: flex;
+			justify-content: center;
+			gap: 8px;
+			margin: 24px 0;
+		}
+
+		.tabs a {
+			padding: 12px 20px;
+			border-radius: 8px;
+			background-color: #dbeafe;
+			color: #1d4ed8;
+			font-size: 18px;
+			text-decoration: none;
+		}
+
+		.tabs a:hover {
+			background-color: #bfdbfe;
+		}
+
+		main {
+			max-width: 1050px;
+			margin: 0 auto;
+			padding: 24px;
+		}
+
+		.hero {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 32px;
+			padding: 36px;
+			border-radius: 24px;
+			background: linear-gradient(135deg, #eff6ff, #dbeafe);
+		}
+
+		.hero-copy {
+			max-width: 560px;
+			text-align: left;
+		}
+
+		.hero h1 {
+			margin: 0 0 16px;
+			font-family: "Arcane", sans-serif;
+			font-size: clamp(36px, 5vw, 56px);
+			line-height: 1.15;
+		}
+
+		.hero p,
+		.content-section p,
+		.info-card p {
+			font-family: Arial, sans-serif;
+			font-size: 18px;
+			line-height: 1.6;
+		}
+
+		.hero-image {
+			width: min(36%, 300px);
+			height: auto;
+		}
+
+		.content-section {
+			margin: 48px 0;
+		}
+
+		.content-section h2 {
+			margin: 0 0 16px;
+			font-family: "Arcane", sans-serif;
+			font-size: clamp(36px, 5vw, 56px);
+			line-height: 1.15;
+		}
+
+		.card-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+			gap: 18px;
+			text-align: left;
+		}
+
+		.info-card {
+			padding: 22px;
+			border: 1px solid #dbeafe;
+			border-radius: 16px;
+			background: #fff;
+		}
+
+		.info-card h3 {
+			margin: 0;
+			color: #1d4ed8;
+			font-size: 21px;
+		}
+
+		.info-card p {
+			margin-bottom: 0;
+		}
+
+		@media (max-width: 640px) {
+			.tabs {
+				margin: 80px 12px 20px;
+				flex-wrap: wrap;
+			}
+
+			.hero {
+				flex-direction: column;
+				padding: 24px;
+			}
+
+			.hero-copy {
+				text-align: center;
+			}
+
+			.hero-image {
+				width: min(80%, 260px);
+			}
+		}
+	</style>
+</head>
+<body>
+	<a class="home-link" href="./index.html" aria-label="Retour à l’accueil Libraros">
+		<img src="./libraros-icon.svg" alt="Libraros">
+	</a>
+	<nav class="tabs" aria-label="Navigation principale">
+		<a href="#accueil">Accueil</a>
+		<a href="./distributions.html">Distributions</a>
+		<a href="./isos.html">ISO</a>
+	</nav>
+	<main>
+		<section id="accueil" class="hero">
+			<div class="hero-copy">
+				<h1>Bienvenue sur Libraros</h1>
+				<p>Explore les distributions Linux et trouve l’image ISO qui correspond à tes besoins : découvrir Linux, installer un système ou essayer une nouvelle expérience.</p>
+			</div>
+			<img class="hero-image" src="./linux-iso-illustration.svg" alt="Illustration d’un fichier ISO et d’un disque de téléchargement">
+		</section>
+
+		<section id="distributions" class="content-section">
+			<h2>Des distributions pour tous les usages</h2>
+			<p>Une distribution Linux regroupe le système et les logiciels nécessaires pour utiliser ton ordinateur. Découvre les distributions actuellement répertoriées sur Libraros :</p>
+			<div class="card-grid">
+				<article class="info-card">
+					<h3>Debian</h3>
+					<p>Un projet communautaire reconnu pour sa stabilité et son vaste choix de logiciels.</p>
+				</article>
+				<article class="info-card">
+					<h3>Ubuntu</h3>
+					<p>Une distribution populaire, avec une grande communauté et une documentation abondante.</p>
+				</article>
+
+				<article class="info-card">
+					<h3>Linux Mint</h3>
+					<p>Une distribution accessible, souvent choisie pour découvrir Linux sur un ordinateur personnel.</p>
+				</article>
+
+			</div>
+			<p><a href="./distributions.html">Voir la liste complète des distributions</a></p>
+		</section>
+
+		<section id="isos" class="content-section">
+			<h2>À quoi sert une image ISO ?</h2>
+			<p>Une image ISO contient les fichiers nécessaires pour installer ou essayer une distribution. Télécharge-la depuis le site officiel du projet, puis crée une clé USB de démarrage avec un outil adapté. Pense à vérifier les instructions et la somme de contrôle proposées par le projet.</p>
+		</section>
+	</main>
+</body>
+</html>

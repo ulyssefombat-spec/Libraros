@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Télécharger une ISO - Libraros</title>
+	<link rel="icon" type="image/svg+xml" href="./libraros-icon.svg">
+	<style>
+		@font-face {
+			font-family: "Xirod";
+			src: url("./Xirod.otf") format("opentype");
+		}
+
+		@font-face {
+			font-family: "Arcane";
+			src: url("./Arcane.otf") format("opentype");
+		}
+
+		body {
+			margin: 0;
+			color: #172554;
+			background: #f8fbff;
+			font-family: "Xirod", sans-serif;
+			font-size: 24px;
+			text-align: center;
+		}
+
+		.home-link {
+			position: absolute;
+			top: 16px;
+			left: 16px;
+			width: 48px;
+			height: 48px;
+		}
+
+		.home-link img {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+
+		.tabs {
+			display: flex;
+			justify-content: center;
+			gap: 8px;
+			margin: 24px 0;
+		}
+
+		.tabs a {
+			padding: 12px 20px;
+			border-radius: 8px;
+			background-color: #dbeafe;
+			color: #1d4ed8;
+			font-size: 18px;
+			text-decoration: none;
+		}
+
+		.tabs a:hover,
+		.tabs a[aria-current="page"] {
+			background-color: #bfdbfe;
+		}
+
+		main {
+			max-width: 760px;
+			margin: 0 auto;
+			padding: 24px;
+		}
+
+		h1 {
+			margin: 24px 0 12px;
+			font-family: "Arcane", sans-serif;
+			font-size: clamp(36px, 5vw, 56px);
+		}
+
+		.intro,
+		.field label,
+		#status {
+			font-family: Arial, sans-serif;
+			font-size: 18px;
+			line-height: 1.6;
+		}
+
+		.chooser {
+			margin-top: 32px;
+			padding: 28px;
+			border: 1px solid #dbeafe;
+			border-radius: 18px;
+			background: #fff;
+			text-align: left;
+		}
+
+		.field {
+			margin-bottom: 22px;
+		}
+
+		.field label {
+			display: block;
+			margin-bottom: 8px;
+			font-weight: 700;
+		}
+
+		select {
+			width: 100%;
+			padding: 12px;
+			border: 1px solid #93c5fd;
+			border-radius: 8px;
+			background: #fff;
+			color: #172554;
+			font: 16px Arial, sans-serif;
+		}
+
+		select:disabled {
+			background: #f1f5f9;
+			color: #64748b;
+		}
+
+		#status {
+			min-height: 1.6em;
+			color: #475569;
+		}
+
+		.action-link {
+			display: inline-block;
+			margin-top: 12px;
+			padding: 12px 20px;
+			border-radius: 8px;
+			background: #1d4ed8;
+			color: #fff;
+			font: 700 16px Arial, sans-serif;
+			text-decoration: none;
+		}
+
+		.action-link:hover {
+			background: #1e40af;
+		}
+
+		#backup-link {
+			margin-left: 8px;
+			background: #475569;
+		}
+
+		#backup-link:hover {
+			background: #334155;
+		}
+
+		[hidden] {
+			display: none !important;
+		}
+
+		@media (max-width: 640px) {
+			.tabs {
+				margin: 80px 12px 20px;
+				flex-wrap: wrap;
+			}
+
+			.chooser {
+				padding: 20px;
+			}
+		}
+	</style>
+</head>
+<body>
+	<a class="home-link" href="./index.html" aria-label="Retour à l’accueil Libraros">
+		<img src="./libraros-icon.svg" alt="Libraros">
+	</a>
+	<nav class="tabs" aria-label="Navigation principale">
+		<a href="./index.html">Accueil</a>
+		<a href="./distributions.html">Distributions</a>
+		<a href="./isos.html" aria-current="page">ISO</a>
+	</nav>
+	<main>
+		<h1>Télécharger une ISO</h1>
+		<p class="intro">Choisis une distribution puis une version pour télécharger directement son ISO officiel en 64 bits. Les anciennes versions peuvent ne plus recevoir de mises à jour de sécurité. Une copie locale de secours apparaît lorsqu’elle est disponible.</p>
+		<section class="chooser" aria-label="Sélecteur de fichiers ISO">
+			<div class="field">
+				<label for="distribution">1. Choisis une distribution</label>
+				<select id="distribution">
+					<option value="">Sélectionner une distribution</option>
+					<option value="debian">Debian</option>
+					<option value="ubuntu">Ubuntu</option>
+					<option value="pearos">PearOS</option>
+					<option value="mint">Linux Mint</option>
+					<option value="alpine">Alpine Linux</option>
+				</select>
+			</div>
+			<div class="field">
+				<label for="version">2. Choisis une version disponible</label>
+				<select id="version" disabled>
+					<option value="">Choisis d’abord une distribution</option>
+				</select>
+			</div>
+			<p id="status" role="status" aria-live="polite">Sélectionne une distribution pour afficher les ISO disponibles.</p>
+			<a id="download-link" class="action-link" href="#" hidden>Télécharger l’ISO officielle</a>
+			<a id="backup-link" class="action-link" href="#" download hidden>Télécharger la copie locale (secours)</a>
+		</section>
+	</main>
+	<script>
+		const isoCatalog = {
+			debian: [
+				{
+					label: "Debian 13.8 — ISO réduite netinst (connexion Internet requise)",
+					officialUrl: "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso",
+					file: "debian-13.8.0-amd64-netinst.iso",
+					description: "L’image netinst est plus petite ; une connexion Internet est nécessaire pendant l’installation pour récupérer les paquets."
+				},
+				{
+					label: "Debian 13.8 — image complète DVD",
+					officialUrl: "https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-13.8.0-amd64-DVD-1.iso",
+					description: "L’image DVD complète contient davantage de paquets et peut s’installer hors ligne pour les logiciels inclus."
+				},
+				{
+					label: "Debian 12.15 — ISO réduite netinst (connexion Internet requise)",
+					officialUrl: "https://cdimage.debian.org/cdimage/archive/12.15.0/amd64/iso-cd/debian-12.15.0-amd64-netinst.iso",
+					description: "L’image netinst est plus petite ; une connexion Internet est nécessaire pendant l’installation pour récupérer les paquets."
+				},
+				{
+					label: "Debian 12.15 — image complète DVD",
+					officialUrl: "https://cdimage.debian.org/cdimage/archive/12.15.0/amd64/iso-dvd/debian-12.15.0-amd64-DVD-1.iso",
+					description: "L’image DVD complète contient davantage de paquets et peut s’installer hors ligne pour les logiciels inclus."
+				},
+				{
+					label: "Debian 11.11 — ISO réduite netinst (connexion Internet requise)",
+					officialUrl: "https://cdimage.debian.org/cdimage/archive/11.11.0/amd64/iso-cd/debian-11.11.0-amd64-netinst.iso",
+					description: "L’image netinst est plus petite ; une connexion Internet est nécessaire pendant l’installation pour récupérer les paquets."
+				},
+				{
+					label: "Debian 11.11 — image complète DVD",
+					officialUrl: "https://cdimage.debian.org/cdimage/archive/11.11.0/amd64/iso-dvd/debian-11.11.0-amd64-DVD-1.iso",
+					description: "L’image DVD complète contient davantage de paquets et peut s’installer hors ligne pour les logiciels inclus."
+				},
+				{
+					label: "Debian 10.13 — ISO réduite netinst (connexion Internet requise)",
+					officialUrl: "https://cdimage.debian.org/cdimage/archive/10.13.0/amd64/iso-cd/debian-10.13.0-amd64-netinst.iso",
+					description: "L’image netinst est plus petite ; une connexion Internet est nécessaire pendant l’installation pour récupérer les paquets."
+				},
+				{
+					label: "Debian 10.13 — image complète DVD",
+					officialUrl: "https://cdimage.debian.org/cdimage/archive/10.13.0/amd64/iso-dvd/debian-10.13.0-amd64-DVD-1.iso",
+					description: "L’image DVD complète contient davantage de paquets et peut s’installer hors ligne pour les logiciels inclus."
+				}
+			],
+			ubuntu: [
+				{
+					label: "Ubuntu 26.10 Desktop (amd64)",
+					officialUrl: "https://releases.ubuntu.com/26.10/ubuntu-26.10-desktop-amd64.iso",
+					description: "Image officielle Ubuntu Desktop 26.10 pour les ordinateurs 64 bits."
+				},
+				{
+					label: "Ubuntu 26.04.1 LTS Desktop (amd64)",
+					officialUrl: "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.iso",
+					file: "ubuntu-26.04-desktop-amd64.iso",
+					description: "Image officielle Ubuntu Desktop 26.04.1 LTS pour les ordinateurs 64 bits."
+				},
+				{
+					label: "Ubuntu 25.10 Desktop (amd64)",
+					officialUrl: "https://releases.ubuntu.com/25.10/ubuntu-25.10-desktop-amd64.iso",
+					description: "Image officielle Ubuntu Desktop 25.10 pour les ordinateurs 64 bits."
+				},
+				{
+					label: "Ubuntu 24.04.4 LTS Desktop (amd64)",
+					officialUrl: "https://releases.ubuntu.com/24.04/ubuntu-24.04.4-desktop-amd64.iso",
+					description: "Image officielle Ubuntu Desktop 24.04.4 LTS pour les ordinateurs 64 bits."
+				},
+				{
+					label: "Ubuntu 22.04.5 LTS Desktop (amd64)",
+					officialUrl: "https://releases.ubuntu.com/22.04/ubuntu-22.04.5-desktop-amd64.iso",
+					description: "Image officielle Ubuntu Desktop 22.04.5 LTS pour les ordinateurs 64 bits."
+				},
+				{
+					label: "Ubuntu 20.04.6 LTS Desktop (amd64)",
+					officialUrl: "https://releases.ubuntu.com/20.04/ubuntu-20.04.6-desktop-amd64.iso",
+					description: "Image officielle Ubuntu Desktop 20.04.6 LTS pour les ordinateurs 64 bits."
+				},
+				{
+					label: "Ubuntu 18.04.6 LTS Desktop (amd64)",
+					officialUrl: "https://releases.ubuntu.com/18.04/ubuntu-18.04.6-desktop-amd64.iso",
+					description: "Image officielle Ubuntu Desktop 18.04.6 LTS pour les ordinateurs 64 bits."
+				},
+				{
+					label: "Ubuntu 16.04.7 LTS Desktop (amd64)",
+					officialUrl: "https://releases.ubuntu.com/16.04/ubuntu-16.04.7-desktop-amd64.iso",
+					description: "Image officielle Ubuntu Desktop 16.04.7 LTS pour les ordinateurs 64 bits."
+				},
+				{
+					label: "Ubuntu 14.04.6 LTS Desktop (amd64)",
+					officialUrl: "https://releases.ubuntu.com/14.04/ubuntu-14.04.6-desktop-amd64.iso",
+					description: "Image officielle Ubuntu Desktop 14.04.6 LTS pour les ordinateurs 64 bits."
+				}
+			],
+			pearos: [
+				{
+					label: "PearOS NiceC0re 2026.12 — base Arch (x86_64)",
+					officialUrl: "https://sourceforge.net/projects/archiveos/files/p/pear/PearOS%20NiceC0re%20X86_64.iso/download",
+					file: "pearOS-NiceC0re-2026.12-x86_64.iso",
+					description: "Image officielle PearOS NiceC0re 2026.12 pour les ordinateurs x86_64."
+				},
+				{
+					label: "PearOS Debian Latest — Goldwing Beta 2026.12 (x86_64)",
+					available: false,
+					file: "pearOS-Goldwing-Beta-2026.12-x86_64.iso",
+					description: "Le lien officiel de téléchargement Goldwing n’est pas encore publié ; la copie locale Beta 2026.12 est disponible."
+				}
+			],
+			mint: ["27", "22.3", "22.2", "22.1", "22", "21.3", "21.2", "21.1", "21"]
+				.flatMap(version => ["cinnamon", "mate", "xfce"].map(edition => ({
+					label: `Linux Mint ${version} ${edition.charAt(0).toUpperCase() + edition.slice(1)} (64 bits)`,
+					officialUrl: `https://pub.linuxmint.io/stable/${version}/linuxmint-${version}-${edition}-64bit.iso`,
+					description: `Image officielle Linux Mint ${version} ${edition.charAt(0).toUpperCase() + edition.slice(1)} en 64 bits.`,
+					file: version === "22.3" && edition === "cinnamon"
+						? "linuxmint-22.3-cinnamon-64bit.iso"
+						: undefined
+				}))),
+			alpine: [
+				["3.25.1", "3.25"],
+				["3.24.4", "3.24"],
+				["3.23.8", "3.23"],
+				["3.22.8", "3.22"],
+				["3.21.10", "3.21"],
+				["3.20.10", "3.20"],
+				["3.19.9", "3.19"]
+			].flatMap(([version, branch]) => ["standard", "extended"].map(variant => ({
+				label: `Alpine Linux ${version} ${variant} (x86_64)`,
+				officialUrl: `https://dl-cdn.alpinelinux.org/alpine/v${branch}/releases/x86_64/alpine-${variant}-${version}-x86_64.iso`,
+				description: variant === "standard"
+					? `Image Alpine Linux ${version} standard ; une connexion réseau est nécessaire pour installer les paquets.`
+					: `Image Alpine Linux ${version} extended ; les paquets les plus courants sont inclus.`
+			}))).concat([{
+				label: "Alpine Linux 3.24.1 virt (x86_64)",
+				officialUrl: "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/x86_64/alpine-virt-3.24.1-x86_64.iso",
+				file: "alpine-virt-3.24.1-x86_64.iso",
+				description: "Image Alpine Linux virt 3.24.1 pour les machines virtuelles x86_64."
+			}])
+		};
+
+		const distributionSelect = document.getElementById("distribution");
+		const versionSelect = document.getElementById("version");
+		const status = document.getElementById("status");
+		const downloadLink = document.getElementById("download-link");
+		const backupLink = document.getElementById("backup-link");
+
+		function clearDownloadLinks() {
+			downloadLink.hidden = true;
+			downloadLink.removeAttribute("href");
+			backupLink.hidden = true;
+			backupLink.removeAttribute("href");
+			backupLink.removeAttribute("download");
+		}
+
+		distributionSelect.addEventListener("change", () => {
+			const versions = isoCatalog[distributionSelect.value] || [];
+			versionSelect.replaceChildren();
+			clearDownloadLinks();
+			versionSelect.disabled = versions.length === 0;
+
+			if (versions.length === 0) {
+				versionSelect.add(new Option("Aucune version disponible", ""));
+				status.textContent = "Aucune source officielle de téléchargement n’est configurée pour cette distribution.";
+				return;
+			}
+
+			versionSelect.add(new Option("Sélectionner une version", ""));
+			for (let index = 0; index < versions.length; index += 1) {
+				versionSelect.add(new Option(versions[index].label, String(index)));
+			}
+			status.textContent = "Choisis une version pour afficher le lien officiel et, si disponible, la copie locale de secours.";
+		});
+
+		versionSelect.addEventListener("change", () => {
+			clearDownloadLinks();
+			if (versionSelect.value === "") {
+				status.textContent = "Choisis une version pour afficher le lien officiel et, si disponible, la copie locale de secours.";
+				return;
+			}
+
+			const versions = isoCatalog[distributionSelect.value];
+			const version = versions[Number(versionSelect.value)];
+			if (!version) {
+				status.textContent = "Cette version n’a pas de lien de téléchargement configuré.";
+				return;
+			}
+
+			if (version.available === false) {
+				if (version.file) {
+					backupLink.href = `./isos/${encodeURIComponent(version.file)}`;
+					backupLink.download = version.file;
+					backupLink.hidden = false;
+				}
+				status.textContent = version.description;
+				return;
+			}
+
+			downloadLink.href = version.officialUrl;
+			downloadLink.hidden = false;
+
+			if (version.file) {
+				backupLink.href = `./isos/${encodeURIComponent(version.file)}`;
+				backupLink.download = version.file;
+				backupLink.hidden = false;
+				status.textContent = "Le téléchargement officiel est prioritaire ; une copie locale de secours est également disponible.";
+			} else {
+				status.textContent = `${version.description} Aucune copie locale de secours n’est répertoriée.`;
+			}
+		});
+	</script>
+</body>
+</html>

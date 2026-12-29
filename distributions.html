@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Distributions Linux - Libraros</title>
+	<link rel="icon" type="image/svg+xml" href="./libraros-icon.svg">
+	<style>
+		@font-face {
+			font-family: "Xirod";
+			src: url("./Xirod.otf") format("opentype");
+		}
+
+		@font-face {
+			font-family: "Arcane";
+			src: url("./Arcane.otf") format("opentype");
+		}
+
+		body {
+			margin: 0;
+			color: #172554;
+			background: #f8fbff;
+			font-family: "Xirod", sans-serif;
+			font-size: 24px;
+			text-align: center;
+		}
+
+		.home-link {
+			position: absolute;
+			top: 16px;
+			left: 16px;
+			width: 48px;
+			height: 48px;
+		}
+
+		.home-link img {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+
+		.tabs {
+			display: flex;
+			justify-content: center;
+			gap: 8px;
+			margin: 24px 0;
+		}
+
+		.tabs a {
+			padding: 12px 20px;
+			border-radius: 8px;
+			background-color: #dbeafe;
+			color: #1d4ed8;
+			font-size: 18px;
+			text-decoration: none;
+		}
+
+		.tabs a:hover,
+		.tabs a[aria-current="page"] {
+			background-color: #bfdbfe;
+		}
+
+		main {
+			max-width: 1050px;
+			margin: 0 auto;
+			padding: 24px;
+		}
+
+		h1 {
+			margin: 24px 0 12px;
+			font-family: "Arcane", sans-serif;
+			font-size: clamp(36px, 5vw, 56px);
+		}
+
+		.intro,
+		.card p {
+			font-family: Arial, sans-serif;
+			font-size: 18px;
+			line-height: 1.6;
+		}
+
+		.card-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+			gap: 18px;
+			margin-top: 32px;
+			text-align: left;
+		}
+
+		.card {
+			padding: 22px;
+			border: 1px solid #dbeafe;
+			border-radius: 16px;
+			background: #fff;
+		}
+
+		.card h2 {
+			margin: 0;
+			color: #1d4ed8;
+			font-size: 22px;
+		}
+
+		.card p {
+			margin-bottom: 0;
+		}
+
+		@media (max-width: 640px) {
+			.tabs {
+				margin: 80px 12px 20px;
+				flex-wrap: wrap;
+			}
+		}
+	</style>
+</head>
+<body>
+	<a class="home-link" href="./index.html" aria-label="Retour à l’accueil Libraros">
+		<img src="./libraros-icon.svg" alt="Libraros">
+	</a>
+	<nav class="tabs" aria-label="Navigation principale">
+		<a href="./index.html">Accueil</a>
+		<a href="./distributions.html" aria-current="page">Distributions</a>
+		<a href="./isos.html">ISO</a>
+	</nav>
+	<main>
+		<h1>Distributions Linux</h1>
+		<p class="intro">Voici les distributions actuellement répertoriées sur Libraros. Chaque projet a ses particularités : consulte son site officiel pour choisir et télécharger la version qui te convient.</p>
+		<div class="card-grid">
+			<article class="card">
+				<h2>Debian</h2>
+				<p>Une distribution communautaire reconnue pour sa stabilité et son vaste choix de logiciels.</p>
+			</article>
+			<article class="card">
+				<h2>Ubuntu</h2>
+				<p>Une distribution populaire, accompagnée d’une grande communauté et d’une documentation abondante.</p>
+			</article>
+			<article class="card">
+				<h2>PearOS</h2>
+				<p>Une distribution Linux qui propose une expérience de bureau au style visuel distinctif.</p>
+			</article>
+			<article class="card">
+				<h2>Linux Mint</h2>
+				<p>Une distribution accessible, souvent choisie pour découvrir Linux sur un ordinateur personnel.</p>
+			</article>
+			<article class="card">
+				<h2>Alpine Linux</h2>
+				<p>Une distribution légère, conçue avec une attention particulière à la simplicité et à la sécurité.</p>
+			</article>
+		</div>
+	</main>
+</body>
+</html>
